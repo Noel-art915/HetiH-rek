@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Heti Internet Tábla</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eaf4ff;
+            color: #172033;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+            background: white;
+            border: 4px solid #1683ff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 100, 200, 0.15);
+        }
+
+        header {
+            background: #1683ff;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 38px;
+        }
+
+        header p {
+            margin-bottom: 0;
+        }
+
+        nav {
+            text-align: center;
+            padding: 15px;
+            border-bottom: 2px solid #d5e9ff;
+            background: #f7fbff;
+        }
+
+        nav button {
+            background: white;
+            color: #1683ff;
+            border: 2px solid #1683ff;
+            border-radius: 10px;
+            padding: 10px 18px;
+            margin: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        nav button:hover {
+            background: #1683ff;
+            color: white;
+        }
+
+        main {
+            padding: 30px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        h2 {
+            color: #1683ff;
+        }
+
+        .news {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: #f7fbff;
+            border: 2px solid #b9dcff;
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+
+        .news:hover {
+            border-color: #1683ff;
+            transform: translateX(4px);
+        }
+
+        .date {
+            color: #1683ff;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .title {
+            font-size: 19px;
+            font-weight: bold;
+            margin-top: 6px;
+        }
+
+        .open {
+            background: #1683ff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: bold;
+        }
+
+        .open:hover {
+            background: #0068d9;
+        }
+
+        .article {
+            line-height: 1.7;
+            font-size: 18px;
+        }
+
+        .article-title {
+            font-size: 32px;
+            color: #172033;
+            margin-bottom: 10px;
+        }
+
+        .source {
+            margin-top: 30px;
+            padding: 15px;
+            background: #f1f8ff;
+            border-left: 4px solid #1683ff;
+        }
+
+        .back {
+            margin-top: 25px;
+            background: #1683ff;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            background: #0068d9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f7fbff;
+            border-top: 2px solid #d5e9ff;
+            color: #667085;
+        }
+
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            .news {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .open {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <header>
+
+        <h1>
+            🌐 Heti Internet Tábla
+        </h1>
+
+        <p>
+            Magyarország legérdekesebb heti hírei egy helyen.
+        </p>
+
+    </header>
+
+
+    <nav>
+
+        <button onclick="showPage('home')">
+            🏠 Főoldal
+        </button>
+
+        <button onclick="showPage('current')">
+            🔥 E heti hírek
+        </button>
+
+        <button onclick="showPage('previous')">
+            ⏮️ Múlt heti
+        </button>
+
+        <button onclick="showPage('archive')">
+            📚 Archívum
+        </button>
+
+    </nav>
+
+
+    <main>
+
+
+        <!-- FŐOLDAL -->
+
+        <section id="home" class="page active">
+
+            <h2>
+                🔥 E heti hírek
+            </h2>
+
+
+            <div class="news">
+
+                <div>
+
+                    <div class="date">
+                        2026. augusztus 9.
+                    </div>
+
+                    <div class="title">
+                        Tragédia történt a nagyatádi triatlonversenyen
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="open"
+                    onclick="openArticle('tragedia')">
+
+                    Megnyitás →
+
+                </button>
+
+            </div>
+
+
+            <div class="news">
+
+                <div>
+
+                    <div class="date">
+                        2026. augusztus 9.
+                    </div>
+
+                    <div class="title">
+                        Hőségriasztás van érvényben Magyarországon
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="open"
+                    onclick="openArticle('hoseg')">
+
+                    Megnyitás →
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- E HETI -->
+
+        <section id="current" class="page">
+
+            <h2>
+                🔥 E heti hírek
+            </h2>
+
+
+            <div class="news">
+
+                <div>
+
+                    <div class="date">
+                        2026. augusztus 9.
+                    </div>
+
+                    <div class="title">
+                        Tragédia történt a nagyatádi triatlonversenyen
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="open"
+                    onclick="openArticle('tragedia')">
+
+                    Megnyitás →
+
+                </button>
+
+            </div>
+
+
+            <div class="news">
+
+                <div>
+
+                    <div class="date">
+                        2026. augusztus 9.
+                    </div>
+
+                    <div class="title">
+                        Hőségriasztás van érvényben Magyarországon
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="open"
+                    onclick="openArticle('hoseg')">
+
+                    Megnyitás →
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- MÚLT HÉT -->
+
+        <section id="previous" class="page">
+
+            <h2>
+                ⏮️ Múlt heti hírek
+            </h2>
+
+
+            <div class="news">
+
+                <div>
+
+                    <div class="date">
+                        2026. augusztus 2.
+                    </div>
+
+                    <div class="title">
+                        Energiatakarékosság miatt turbinák álltak le a Paksi Atomerőműben
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="open"
+                    onclick="openArticle('paks')">
+
+                    Megnyitás →
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CIKK OLDAL -->
+
+        <section id="article" class="page">
+
+            <div id="articleContent"></div>
+
+            <button
+                class="back"
+                onclick="showPage('home')">
+
+                ← Vissza a főoldalra
+
+            </button>
+
+        </section>
+
+
+
+        <!-- ARCHÍVUM -->
+
+        <section id="archive" class="page">
+
+            <h2>
+                📚 Archívum
+            </h2>
+
+            <p>
+                A korábbi hetek hírei itt lesznek elérhetők.
+            </p>
+
+        </section>
+
+
+    </main>
+
+
+    <footer>
+
+        © 2026 Heti Internet Tábla
+
+    </footer>
+
+</div>
+
+
+
+<script>
+
+
+const articles = {
+
+
+    tragedia: {
+
+        date: "2026. augusztus 9.",
+
+        title:
+        "Tragédia történt a nagyatádi triatlonversenyen",
+
+        text: `
+        <p>
+        Tragikus esemény történt a nagyatádi eXtremeMan
+        nemzetközi triatlonversenyen.
+        </p>
+
+        <p>
+        A szervezők vasárnap közölték, hogy a verseny
+        egyik résztvevője életét vesztette.
+        </p>
+
+        <p>
+        A nagyatádi verseny Magyarország egyik jelentős
+        hosszútávú triatlonversenye, amelyen minden évben
+        számos sportoló vesz részt.
+        </p>
+
+        <p>
+        A történtek miatt a szervezők és a résztvevők
+        számára is rendkívül nehéz nap volt.
+        </p>
+        `,
+
+        source:
+        "Forrás: Infostart / MTI"
+
+    },
+
+
+    hoseg: {
+
+        date: "2026. augusztus 8.",
+
+        title:
+        "Hőségriasztás van érvényben Magyarországon",
+
+        text: `
+        <p>
+        Magyarországon továbbra is jelentős hőség
+        terheli a lakosságot.
+        </p>
+
+        <p>
+        Az országos tisztifőorvos a hőségriasztás
+        szintjét másodfokúra módosította.
+        </p>
+
+        <p>
+        A nagy melegben különösen fontos a megfelelő
+        folyadékbevitel, valamint a legerősebb napsütés
+        kerülése.
+        </p>
+
+        <p>
+        A hatóságok arra kérik a lakosságot, hogy a
+        hőségben fokozottan figyeljenek saját magukra
+        és egymásra.
+        </p>
+        `,
+
+        source:
+        "Forrás: Magyarország Kormánya"
+
+    },
+
+
+    paks: {
+
+        date: "2026. augusztus 2.",
+
+        title:
+        "Energiatakarékosság miatt turbinák álltak le a Paksi Atomerőműben",
+
+        text: `
+        <p>
+        A Paksi Atomerőműben jelentősen visszaesett
+        az energiatermelés a Duna alacsony vízállása
+        és a rendkívül magas hőmérséklet miatt.
+        </p>
+
+        <p>
+        Augusztus 2-án az MTI arról számolt be, hogy
+        az atomerőmű utolsó előtti turbináját is
+        leállították.
+        </p>
+
+        <p>
+        A még működő egység ekkor körülbelül
+        240 megawatt villamos energiát termelt,
+        miközben az erőmű korábban körülbelül
+        2000 megawatt teljesítményt is biztosított.
+        </p>
+
+        <p>
+        A probléma hátterében elsősorban a Duna
+        alacsony vízállása állt. Az atomerőmű
+        hűtéséhez ugyanis a folyó vizét használják.
+        </p>
+
+        <p>
+        A helyzet miatt energiatakarékossági
+        intézkedéseket is bevezettek.
+        </p>
+        `,
+
+        source:
+        "Forrás: MTI"
+
+    }
+
+};
+
+
+
+function showPage(pageName) {
+
+
+    let pages =
+        document.querySelectorAll(".page");
+
+
+    pages.forEach(function(page) {
+
+        page.classList.remove("active");
+
+    });
+
+
+    document
+        .getElementById(pageName)
+        .classList.add("active");
+
+}
+
+
+
+function openArticle(articleName) {
+
+
+    let article =
+        articles[articleName];
+
+
+    document.getElementById(
+        "articleContent"
+    ).innerHTML = `
+
+        <div class="date">
+            ${article.date}
+        </div>
+
+        <h2 class="article-title">
+            ${article.title}
+        </h2>
+
+        <div class="article">
+            ${article.text}
+        </div>
+
+        <div class="source">
+            ${article.source}
+        </div>
+
+    `;
+
+
+    showPage("article");
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
